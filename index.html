@@ -158,8 +158,9 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 nav{max-width:1080px;margin:auto;display:flex;align-items:center;gap:4px;padding:8px 16px;overflow-x:auto}
 .logo{font-weight:800;letter-spacing:.14em;color:var(--gr);margin-right:auto;font-size:18px;text-decoration:none}
 nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:7px 11px;border-radius:8px;white-space:nowrap;transition:.15s}
-nav a:hover{background:var(--ch)}nav a.on{background:var(--gr);color:#fff}
-nav button{border:1px solid var(--ln);background:var(--ch);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer}
+nav a:hover{background:var(--ch);transform:translateY(-3px);box-shadow:0 5px 10px #0003}nav a.on{background:var(--gr);color:#fff}
+nav button{border:1px solid var(--ln);background:var(--ch);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;transition:.15s}
+nav button:hover{transform:translateY(-3px);box-shadow:0 5px 10px #0003}
 .pat{height:8px;background:repeating-linear-gradient(45deg,var(--go) 0 10px,var(--gr) 10px 20px,var(--cl) 20px 30px)}
 /* ============================================================
    4. PAGE LAYOUT, TITLES & TEXT
@@ -265,6 +266,10 @@ background:radial-gradient(circle at 50% 34%,var(--hg),transparent 58%),repeatin
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--gr);color:#fff;padding:10px 18px;border-radius:99px;font:700 14px system-ui;z-index:60;transition:.35s;white-space:nowrap}#toast.show{transform:translate(-50%,0)}
 .cf{position:fixed;top:-30px;font-size:24px;z-index:70;pointer-events:none;animation:fall 1.8s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
 .bounce{animation:bn 2.2s ease-in-out infinite}@keyframes bn{50%{transform:translateY(-8px)}}
+/* Home option cards: the emojis bounce one after another */
+.grid>a.card:nth-child(2) .bounce{animation-delay:.3s}.grid>a.card:nth-child(3) .bounce{animation-delay:.6s}.grid>a.card:nth-child(4) .bounce{animation-delay:.9s}.grid>a.card:nth-child(5) .bounce{animation-delay:1.2s}.grid>a.card:nth-child(6) .bounce{animation-delay:1.5s}
+/* People who turned off animations on their device will not see the movement */
+@media (prefers-reduced-motion:reduce){.bounce,.bd{animation:none}nav a:hover,nav button:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -440,7 +445,7 @@ $("#th").onclick=()=>{const R=document.documentElement,d=R.dataset.theme?R.datas
    ============================================================ */
 function home(){const a=all(),w=a.filter(x=>x.type=="word"),n=w.filter(x=>S.known.includes(x.id)).length,L=lvl(),p=S.xp%100;
 const fact=FACTS[Math.floor(Date.now()/864e5)%FACTS.length];
-const lk=(h,e,t,d)=>`<a class="card" href="#${h}" style="text-decoration:none;color:inherit"><div class="big">${e}</div><h3>${t}</h3><p>${d}</p></a>`;
+const lk=(h,e,t,d)=>`<a class="card" href="#${h}" style="text-decoration:none;color:inherit"><div class="big bounce">${e}</div><h3>${t}</h3><p>${d}</p></a>`;
 return `<div class="hero"><div class="pbg" style="background-image:url('${CONFIG.heroImage}');background-position:${CONFIG.heroFocus}"></div><img class="phi" src="${CONFIG.heroImage}" alt="${esc(CONFIG.heroAlt)}" style="object-position:${CONFIG.heroFocus}" onload="this.parentNode.classList.add('hp')" onerror="this.remove()"><div class="ov"></div><div class="cr">${esc(CONFIG.heroCredit)}</div><div class="sun"></div>
 <svg class="hs" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <g class="bd" fill="none" stroke="var(--mut)" stroke-width="2" stroke-linecap="round" opacity=".6"><path d="M180 28q7-8 14 0q7-8 14 0"/><path d="M215 44q6-7 12 0q6-7 12 0"/><path d="M930 22q7-8 14 0q7-8 14 0"/><path d="M968 38q6-7 12 0q6-7 12 0"/></g>
