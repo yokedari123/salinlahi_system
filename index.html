@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<!--
+  ################################################################
+  SALINLAHI  -  SINGLE FILE VERSION  (index.html)
+  ################################################################
+
+  WANT TO CHANGE THE HOME BACKGROUND PHOTO?
+  -> Scroll down to the "SETTINGS" section (about line 26)
+     and change the heroImage line. That is the only place.
+
+  MAP OF THIS FILE (use Ctrl + F and search the word in quotes)
+    "SETTINGS"      photo file, photo description, credit
+    "STYLES"        all the colors and design (CSS)
+    "PAGE SKELETON" the empty page the app fills in (HTML)
+    "DATA"          culture entries, words, stories, quiz questions
+    "HERITAGE GALLERY" clothing, ornaments, instruments, homes (photos)
+    "APP"           the logic, one section per page
+  ################################################################
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SALINLAHI – Learn &amp; Preserve Agusanon Manobo Heritage</title>
+<meta name="claude:search" content="SALINLAHI is a playful web system for learning and preserving Agusanon Manobo cultural heritage in San Andres, Bunawan, Agusan del Sur. Visitors explore a cultural library, flip flashcards, read and listen to stories, play timed quizzes and a matching game, earn XP, levels and badges, and add their own entries. Warm earthy design; similar to a language-learning app with a heritage archive.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ================= SETTINGS (change the photo here) ================= -->
+<script>
+/* ============================================================
+   SETTINGS  (EDIT THIS SECTION TO CHANGE THE HOME PHOTO)
+   ============================================================
+
+   HOW TO CHANGE THE SALINLAHI BACKGROUND PHOTO
+   1. Copy your new photo into the "images" folder.
+      Example: images/my-indigenous-photo.jpg
+   2. Change heroImage below to that file name.
+   3. Save, then refresh the page (Ctrl + F5).
+
+   Tips:
+   - Use a wide (landscape) photo, at least 1600 px wide.
+   - Keep the file name simple: no spaces, e.g. manobo-dance.jpg
+   - If the photo cannot be found, the page automatically shows
+     the drawn hills-and-river picture instead. No error.
+   ============================================================ */
+
+const CONFIG = {
+
+  // 1) THE PHOTO FILE (inside the "images" folder)  <-- CHANGE THIS
+  heroImage: "manobo image.jpg",
+
+  // 2) Description of the photo (for screen readers)
+  heroAlt: "Agusanon Manobo dancers in traditional beaded costumes",
+
+  // 3) Photo credit shown at the bottom right. Leave "" to hide it.
+  //    Example: "Photo: Juan Dela Cruz"
+  heroCredit: "",
+
+  // 4) Which part of the photo to keep in view.
+  //    "center 36%" = a bit above the middle (good for faces).
+  //    Examples: "center top", "center center", "left center"
+  heroFocus: "center 36%",
+
+  // 5) GALLERY PHOTOS  <-- ADD YOUR GALLERY PHOTOS HERE
+  //
+  //    HOW TO ATTACH A PHOTO TO THE GALLERY (3 easy steps):
+  //    a) Copy the photo into the SAME folder as index.html
+  //       (the same place as your "manobo image.jpg").
+  //    b) Type its name below, inside the quotes.
+  //       The ending (.jpg / .png) is optional. "suyam" finds suyam.jpg.
+  //    c) Save, then refresh the page (Ctrl + F5).
+  //
+  //    Each line is:  key: ["photo name", "photo credit"],
+  //    - Do not change the key (the word before the colon).
+  //    - Photo credit is who took it, e.g. "Photo: Maria Santos".
+  //      Leave "" if you have none yet.
+  //    - Leave the photo name "" to show "Photo coming soon".
+  galleryPhotos: {
+    suyam:     ["suyam", ""],            // Suyam embroidery
+    umpak:     ["umpak", ""],            // Umpak jacket
+    sakoy:     ["sakoy", ""],            // Sakoy headdress
+    bag:       ["bag", ""],              // Beaded bag
+    beadwork:  ["beadwork", ""],         // Beadwork
+    ornaments: ["ornaments", ""],        // Necklaces, bands, hawkbells
+    agong:     ["agong", ""],            // Agong gong
+    gimbal:    ["gimbal", ""],           // Gimbal drum
+    suling:    ["suling", ""],           // Suling / paundag flutes
+    lute:      ["lute", ""],             // Two-stringed lute
+    house:     ["house", "Photo: Jojie Alcantara, Agusan Marsh Wildlife Sanctuary (2010)"],            // Floating house, Agusan Marsh
+    baroto:    ["baroto", ""],           // Baroto dugout boat
+    tools:     ["tools", ""]             // Weapons and tools
+  },
+
+  // 6) Folder that holds the gallery photos.
+  //    "" means the SAME folder as index.html. (Change only if you
+  //    want a separate folder, e.g. "images/" or "gallery/".)
+  heritageFolder: ""
+};
+</script>
+
+<!-- ================= STYLES ================= -->
+<style>
+/* ============================================================
+   1. COLORS & THEME
+   Change the website colors here (light and dark mode).
+   ============================================================ */
+:root{--bg:#faf6ee;--sf:#fff;--ink:#2a2118;--mut:#6b5d4d;--gr:#1f6b45;--go:#c8891c;--cl:#a2492b;--ln:#e4d9c6;--ch:#f1e8d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16130e;--sf:#211c15;--ink:#f1e9da;--mut:#b3a58f;--gr:#4fb585;--go:#e5a94a;--cl:#e08a6a;--ln:#3a3226;--ch:#2c261c}}
+:root[data-theme="dark"]{--bg:#16130e;--sf:#211c15;--ink:#f1e9da;--mut:#b3a58f;--gr:#4fb585;--go:#e5a94a;--cl:#e08a6a;--ln:#3a3226;--ch:#2c261c}
+/* ============================================================
+   2. BASE & FONTS
+   ============================================================ */
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,serif}
+h1,h2,h3,nav,button,.tag,label,input,select,textarea{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:30}
+/* ============================================================
+   3. HEADER & NAVIGATION BAR
+   ============================================================ */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sf);border-bottom:1px solid var(--ln)}
+nav{max-width:1080px;margin:auto;display:flex;align-items:center;gap:4px;padding:8px 16px;overflow-x:auto}
+.logo{font-weight:800;letter-spacing:.14em;color:var(--gr);margin-right:auto;font-size:18px;text-decoration:none}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:7px 11px;border-radius:8px;white-space:nowrap;transition:.15s}
+nav a:hover{background:var(--ch)}nav a.on{background:var(--gr);color:#fff}
+nav button{border:1px solid var(--ln);background:var(--ch);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer}
+.pat{height:8px;background:repeating-linear-gradient(45deg,var(--go) 0 10px,var(--gr) 10px 20px,var(--cl) 20px 30px)}
+/* ============================================================
+   4. PAGE LAYOUT, TITLES & TEXT
+   ============================================================ */
+main{max-width:1080px;margin:auto;padding:28px 16px 70px}
+h1{font-size:clamp(32px,7vw,58px);letter-spacing:.1em;margin:.1em 0;color:var(--gr)}
+h2{font-size:26px;margin:0 0 6px;color:var(--gr)}h3{margin:.2em 0 .3em;font-size:17px}
+.mut{color:var(--mut)}
+/* ============================================================
+   5. CARDS & GRID
+   ============================================================ */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px;transition:transform .15s,box-shadow .15s}
+a.card:hover,.card.hv:hover{transform:translateY(-3px);box-shadow:0 6px 18px #0002}
+.card p{margin:.3em 0;color:var(--mut);font-size:15px}
+/* ============================================================
+   5b. HERITAGE GALLERY (photo cards)
+   ============================================================ */
+.ph{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--ch);display:grid;place-items:center;margin-bottom:10px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.empty{border:2px dashed var(--ln);text-align:center;align-content:center;gap:2px}
+.ph .em{font-size:44px;line-height:1}.ph small{font:12px system-ui,sans-serif;color:var(--mut)}
+.cap{font:11px system-ui,sans-serif;color:var(--mut);margin:2px 0 6px}
+/* ============================================================
+   6. BUTTONS, TAGS, STATS, FORM FIELDS
+   ============================================================ */
+.btn{background:var(--gr);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .1s}
+.btn:active{transform:scale(.95)}.btn.alt{background:transparent;color:var(--gr);border:2px solid var(--gr)}.btn.sm{padding:6px 12px;font-size:13px}.btn.go{background:var(--go)}.btn.cl{background:var(--cl)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--ch);color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-right:4px}
+.tag.s{background:#fbe7bd;color:#7a5200}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:18px 0}
+.stats .card{text-align:center}.stats b{font:800 30px system-ui;color:var(--gr);display:block}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+input,select,textarea{padding:10px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:15px;width:100%}
+.tools input{flex:1;min-width:180px;width:auto}
+.chip{border:1px solid var(--ln);background:var(--ch);color:var(--ink);padding:7px 14px;border-radius:99px;cursor:pointer;font-size:14px}.chip.on{background:var(--gr);color:#fff;border-color:var(--gr)}
+.note{background:var(--ch);border-left:4px solid var(--go);padding:10px 14px;border-radius:8px;color:var(--mut);font-size:14px;margin:14px 0}
+.bar{height:10px;background:var(--ch);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gr),var(--go));transition:width .3s}
+.big{font-size:44px}.c{text-align:center}
+/* ============================================================
+   7. FLASHCARDS (Learn page)
+   ============================================================ */
+.fc{perspective:900px;max-width:480px;margin:16px auto;cursor:pointer}.fc .in{position:relative;height:240px;transition:transform .55s;transform-style:preserve-3d}.fc.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:grid;place-items:center;padding:20px;text-align:center;font:700 30px system-ui;background:var(--gr);color:#fff}
+.face small{display:block;font:400 14px system-ui;margin-top:8px;opacity:.9}.face.b{transform:rotateY(180deg);background:var(--go)}
+.face.g{font-size:18px;padding:12px}.face.g img{display:block;margin:0 auto 6px;max-width:100%;max-height:150px;object-fit:contain;border-radius:10px;background:#fff2}.face .gt{font:700 24px system-ui}
+/* ============================================================
+   8. QUIZ & MATCH GAME (Play page)
+   ============================================================ */
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:12px;border:2px solid var(--ln);background:var(--sf);color:var(--ink);cursor:pointer;font-size:15px;transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--gr);transform:translateX(4px)}.opt.r{background:#d6efe1;color:#14573a;border-color:#4fb585}.opt.w{background:#f4d2c6;color:#7c2a12;border-color:#e08a6a;animation:shk .35s}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tm{height:8px;background:var(--ch);border-radius:9px;overflow:hidden}.tm i{display:block;height:100%;background:var(--cl);width:100%}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mg button{min-height:74px;border-radius:14px;border:2px solid var(--ln);background:var(--sf);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;padding:6px;transition:.15s}
+.mg button img{display:block;width:100%;height:78px;object-fit:cover;border-radius:8px}
+.qph{text-align:center;background:var(--ch);border-radius:12px;margin:10px 0}.qph img{display:block;margin:0 auto;max-width:100%;max-height:34vh;object-fit:contain;border-radius:12px}
+.mg button.sel{border-color:var(--go);background:var(--ch);transform:scale(1.04)}.mg button.ok{background:#d6efe1;color:#14573a;border-color:#4fb585;opacity:.6}
+/* ============================================================
+   9. FORMS & POP-UP WINDOW (modal)
+   ============================================================ */
+form label{display:block;margin:12px 0 4px;font-size:14px;font-weight:600}
+.modal{position:fixed;inset:0;background:#000a;z-index:40;display:grid;place-items:center;padding:16px}.modal .card{max-width:640px;max-height:88vh;overflow:auto;width:100%}
+.mph{text-align:center;background:var(--ch);border-radius:12px;margin-bottom:10px}
+.mph img{display:block;margin:0 auto;max-width:100%;max-height:65vh;width:auto;height:auto;object-fit:contain;border-radius:12px;cursor:zoom-in}
+.mph small{display:block;font:12px system-ui,sans-serif;color:var(--mut);padding:4px 0 6px}
+.zoom{position:fixed;inset:0;background:#000e;z-index:80;display:grid;place-items:center;padding:12px;cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;object-fit:contain}
+/* ============================================================
+   10. HERO BANNER (top of Home page)
+   The photo itself is set in SETTINGS at the top of this file, not here. Here you only style how it looks.
+   ============================================================ */
+.hero{--hs1:#fdf1d6;--hs2:#f6e3b8;--hs3:#efd9a6;--hg:rgba(255,255,255,.6);position:relative;overflow:hidden;isolation:isolate;text-align:center;margin:6px 0 0;padding:62px 18px 170px;border-radius:24px;border:1px solid var(--ln);
+background:radial-gradient(circle at 50% 34%,var(--hg),transparent 58%),repeating-linear-gradient(45deg,#a2492b12 0 2px,transparent 2px 26px),repeating-linear-gradient(-45deg,#a2492b12 0 2px,transparent 2px 26px),linear-gradient(180deg,var(--hs1),var(--hs2) 55%,var(--hs3))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{--hs1:#1b1710;--hs2:#2a2013;--hs3:#3a2a14;--hg:rgba(229,169,74,.2)}}
+:root[data-theme="dark"] .hero{--hs1:#1b1710;--hs2:#2a2013;--hs3:#3a2a14;--hg:rgba(229,169,74,.2)}
+.hero::before,.hero::after{content:"";position:absolute;left:0;right:0;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Crect width='48' height='24' fill='%232a2118'/%3E%3Cpath d='M12 1L23 12L12 23L1 12Z' fill='%23c8891c'/%3E%3Cpath d='M12 6L18 12L12 18L6 12Z' fill='%23a2492b'/%3E%3Cpath d='M36 1L47 12L36 23L25 12Z' fill='%232f8a5a'/%3E%3Cpath d='M36 7L41 12L36 17L31 12Z' fill='%23c8891c'/%3E%3C/svg%3E") repeat-x center/auto 20px;z-index:5;opacity:.95}
+.hero::before{top:0;border-bottom:2px solid var(--go)}.hero::after{bottom:0;border-top:2px solid var(--go)}
+.hc{position:relative;z-index:4}
+.hs{position:absolute;left:0;bottom:22px;width:100%;height:150px;z-index:1;display:block;pointer-events:none}
+.sun{position:absolute;z-index:0;left:50%;bottom:70px;width:210px;height:210px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#f5b942 0 38%,#f5b94255 39% 62%,transparent 63%);opacity:.75}
+.bd{animation:bn 4s ease-in-out infinite}
+.pbg{display:none}
+.phi{position:absolute;right:0;top:0;height:100%;width:44%;object-fit:cover;object-position:center 36%;z-index:2;-webkit-mask-image:linear-gradient(90deg,transparent,#000 36%);mask-image:linear-gradient(90deg,transparent,#000 36%)}
+.ov,.cr{display:none}
+.hero.hp{padding:76px 34px 70px;min-height:470px;display:flex;align-items:center;text-align:left}
+.hero.hp .pbg{display:block;position:absolute;inset:-30px;background-size:cover;background-position:center 40%;filter:blur(22px) saturate(1.15);z-index:0}
+.hero.hp .ov{display:block;position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,14,8,.86),rgba(20,14,8,.6) 58%,rgba(20,14,8,.25))}
+.hero.hp .hc{max-width:56%}
+.hero.hp p{margin:0 0 18px}
+.hero.hp .hs,.hero.hp .sun{display:none}
+.hero.hp h1{color:#fff;text-shadow:0 2px 14px #000a}
+.hero.hp p{color:#f6eedd;text-shadow:0 1px 8px #000a}
+.hero.hp .tag{background:#ffffff2e;color:#fff;backdrop-filter:blur(4px)}
+.hero.hp .btn.alt{color:#fff;border-color:#fff}
+.hero.hp .cr:not(:empty){display:block;position:absolute;right:14px;bottom:28px;z-index:6;font:11px system-ui,sans-serif;color:#fff;opacity:.85;text-shadow:0 1px 4px #000}
+.hero p{max-width:640px;margin:0 auto 18px;font-size:18px}
+@media (max-width:560px){.hero{padding:52px 12px 150px;border-radius:18px}.hs{height:130px}}
+@media (max-width:760px){.phi{width:100%;z-index:0;-webkit-mask-image:none;mask-image:none;object-position:center 40%}.hero.hp .pbg{display:none}.hero.hp{text-align:center;justify-content:center;padding:70px 16px 60px;min-height:440px}.hero.hp .hc{max-width:100%}.hero.hp p{margin:0 auto 18px}.hero.hp .ov{background:linear-gradient(180deg,rgba(20,14,8,.7),rgba(20,14,8,.6))}}
+/* ============================================================
+   11. BADGES, TOAST MESSAGE, CONFETTI
+   ============================================================ */
+.badges span{display:inline-block;font-size:26px;margin:2px 4px;filter:grayscale(1);opacity:.35;cursor:help}.badges span.on{filter:none;opacity:1}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--gr);color:#fff;padding:10px 18px;border-radius:99px;font:700 14px system-ui;z-index:60;transition:.35s;white-space:nowrap}#toast.show{transform:translate(-50%,0)}
+.cf{position:fixed;top:-30px;font-size:24px;z-index:70;pointer-events:none;animation:fall 1.8s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+.bounce{animation:bn 2.2s ease-in-out infinite}@keyframes bn{50%{transform:translateY(-8px)}}
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE SKELETON ================= -->
+<header><nav id="nav"></nav></header><div class="pat"></div>
+<main id="app"></main><div id="toast"></div>
+
+<!-- ================= DATA + APP ================= -->
+<script>
+/* ============================================================
+   DATA
+   All the content of the website: culture, words, stories, quiz. No photo settings here.
+   ============================================================ */
+/* ============================================================
+   SOURCES
+   Short names for where each fact came from.
+   ============================================================ */
+const SRC={NLP:"National Library of the Philippines digital library, Eastern Manobo profile",CEM:"Cembrano, National Museum of the Philippines (on the Agusan Manobo oral epic)",BUE:"Buenconsejo (2010), Humanities Diliman",LAP:"Lapidez (2018), Tin-aw journal",TAM:"Tampos, NC State University thesis on the Agusan Manobo",INQ:"Philippine Daily Inquirer, Lifestyle",FZ:"forumZFD, Heidelberg journal Südostasien",JP:"Joshua Project",CP:"Community presentation on the Agusan Manobo",ASW:"The Aswang Project, Agyu epic summary",FHL:"Filipinas Heritage Library, Ayala Museum Research Team photo records (1970)",VF:"Vera Files, “Early Filipinos’ notions of beauty” (images courtesy of the National Museum of the Philippines)",GMA:"GMA News, Agusan Manobo arts featured in Morocco (2022)",BIN:"Binanog dance costume notes (Philippine folk dance presentation); please verify with local elders",LUM:"Filipinas Heritage Library, “Music of the Lumad”",PM:"Performing arts of the Manobos (Manobo group blog)",ACA:"Academic study of the distribution of the kudyapi (boat lute) in the Philippines",MON:"Mongabay, Agusan Marsh wetlands and Manobo livelihoods (2023)",CDN:"Cebu Daily News, how the Manobo tribe adapts to floods",GAR:"Garvan (1931), The Manóbos of Mindanáo, chapter list"};
+/* ============================================================
+   CULTURE ENTRIES (Explore page)
+   Add or edit a cultural entry by copying one C(...) line.
+   ============================================================ */
+const C=(id,cat,e,title,body,src)=>({id,type:"culture",cat,e,title,body,src:SRC[src]||src});
+const CULT=[
+C("c1","Land & River","🌊","The Agusan River","The great Agusan River is the heart of the Agusan Manobo homeland. Its tributaries in Agusan del Sur include the Umayam, Adgawan, Gibong, Wawa and Libang rivers.","CEM"),
+C("c2","Land & River","🦆","Agusan Marsh","The Agusan Marsh Wildlife Sanctuary is a vast wetland in Agusan del Sur. Some Agusanon Manobo live in and around it. A community in Loreto calls the wetlands their birthplace, their society and their paradise.","INQ"),
+C("c3","Land & River","🐟","Fish of the River","A community presentation reports that the Agusan River supplies freshwater fish such as eel, catfish, mudfish, carp and tilapia. River and marsh are a source of food as well as home.","CP"),
+C("c4","History","📜","Manobo or Manuvu?","The word Manobo is described as the Hispanized form of Manuvu, the people’s original name. Manobo groups are named after places, rivers and landforms. The Eastern Manobo family includes the Agusanon Manobo.","NLP"),
+C("c5","History","🗺️","Where the Agusanon Manobo Live","The Agusanon Manobo live in Agusan del Sur, which has the largest concentration, and in parts of Agusan del Norte and southern Bukidnon. Their roots are along the Agusan River and its tributaries.","NLP"),
+C("c6","History","🛡️","A History of Resistance","A fort built at Linao, now overrun by the Agusan River, points to fierce Agusanon Manobo resistance to colonization. Spanish attempts to make the Manobo live in pueblo towns largely failed.","NLP"),
+C("c7","Leadership","👑","The Datu","The datu is the traditional leader of a community. Spaniards called the headman masikampo (from maestre del campo) while Muslim neighbors called him kuyano or kulano.","NLP"),
+C("c8","Leadership","⚔️","The Bagani","A bagani is a warrior-protector, a figure of courage. Records note that a bagani could be chosen as headman, together with other qualities such as eloquence.","NLP"),
+C("c9","Beliefs","🌿","The Baylan","A baylan is a traditional healer and ritual specialist. Women who served as baylans held important spiritual and political roles in Manobo communities of Agusan del Sur.","FZ"),
+C("c10","Beliefs","🔥","The Taghap Ritual","Taghap is a ritual performed to invoke the blessings of the spirits. A community presentation records it being led by Datu Mabutang.","CP"),
+C("c11","Beliefs","💨","Ginhawa: The Breath","Ginhawa means “breath”. A study among two Agusan Manobo communities found it is central to how people understand health and pain, as the body’s breath flowing well or badly.","TAM"),
+C("c12","Beliefs","🕸️","A Web of Spirits","Researchers describe a cosmic web of spirits in the Agusan Manobo social world, and a person may be born with a familiar spirit. Missionary profiles also report belief in one great spirit regarded as creator.","CEM"),
+C("c13","Language","🗣️","A Multilingual People","Many Agusan Manobo use both Manobo and Visayan. Contact with Visayan settlers and neighbors along the rivers, such as Banwa-on and Dibabawon speakers, shaped everyday language use.","BUE"),
+C("c14","Language","🔤","The Sound of the Language","A study of oral literature in Loreto found vowel sounds, consonants and diphthongs in Agusan Manobo that differ from those of Cebuano and Filipino.","LAP"),
+C("c15","Music & Arts","🎶","Folktales, Songs & Chants","Agusan Manobo oral literature includes folktales, songs and chants. It carries values, history and identity from one generation to the next.","LAP"),
+C("c16","Music & Arts","📖","Uwaeging: the Sacred Epic","The uwaeging is a sacred oral epic of the Agusan Manobo, sung by epic singers who often come from lineages of shamans and singers. Because it is sacred, SALINLAHI describes it but never reproduces it.","CEM"),
+C("c17","Music & Arts","🥁","Music, Ritual & Possession","Ethnomusicological research documented Agusan Manobo possession rituals, which have also taken in song and symbols from Visayan neighbors. Culture is living and changing.","BUE"),
+C("c18","Revival","🌱","Waking Up Old Traditions","In Sitio Panlabuhan, Loreto, the group Tuklas Katutubo helped an Agusanon Manobo community revive customs forgotten for generations, building a “school of living tradition”.","INQ"),
+C("c19","Revival","🤝","PASAKK","PASAKK is an Indigenous organization with an office in Bunawan, working to protect Manobo land, culture and tradition. Its name means “land” in the Manobo language.","FZ"),
+C("c20","Revival","📍","San Andres, Bunawan","San Andres is the focus of this study. Add local knowledge here through the Preserve tab so that approved stories and practices from San Andres can be learned and kept.","Researchers of SALINLAHI (to be completed with local, approved information)")
+];
+/* ============================================================
+   WORDS (Learn page / flashcards)
+   Add or edit a word by copying one W(...) entry.
+   ============================================================ */
+const W=(id,term,e,m,d,src)=>({id,type:"word",term,e,m,d,src:SRC[src]||src});
+const WORDS=[W("w1","Datu","👑","Traditional leader","The community headman.","NLP"),W("w2","Baylan","🌿","Healer / ritual specialist","Often a woman in Agusan del Sur.","FZ"),W("w3","Bagani","⚔️","Warrior-protector","A figure of courage.","NLP"),W("w4","Ginhawa","💨","Breath","Central to ideas of health.","TAM"),W("w5","Taghap","🔥","Ritual to invoke the spirits’ blessings","","CP"),W("w6","Uwaeging","📖","Sacred oral epic","Sung by epic singers.","CEM"),W("w7","Pasakk","🌾","Land","Also the name of an NGO in Bunawan.","FZ"),W("w8","Manuvu","🏞️","Original name behind “Manobo”","","NLP"),W("w9","Masikampo","🏛️","Spanish-era word for the headman","From maestre del campo.","NLP")];
+/* ============================================================
+   STORIES (Stories page)
+   Add or edit a story by copying one T(...) entry.
+   ============================================================ */
+const T=(id,e,title,mins,body,src,lesson)=>({id,type:"story",cat:"Story",e,title,mins,body,src:SRC[src]||src,lesson});
+const STORIES=[
+T("t1","💨","Tuwaang and the Wind’s Invitation",3,"Note: Tuwaang is a Manobo epic hero known from Cotabato, shared here as part of the wider Manobo tradition.\n\nOne day a message came to the hero Tuwaang, carried by the wind. It was an invitation to the long-awaited wedding of the Maiden of Monawon.\n\nHis aunt warned him about making the journey. Epic heroes rarely get a quiet road, and Tuwaang’s trip to Monawon was full of challenge.\n\nIn the end the Maiden of Monawon accepted Tuwaang’s own invitation. The two went to Kuaman, the heroes’ home, and lived happily ever after.\n\nThis is a short retelling of a summary, not the epic itself. Epics are sung by trained singers and carry far more detail.","Tuwaang epic summaries (Manobo oral tradition)","Epics tie courage, family advice and love together."),
+T("t2","🦅","Agyu, the Hero Who Endured",3,"Agyu is a Manobo folk hero. His epic has seven episodes and about 1,279 lines in the version collected by E. Arsenio Manuel from the singer Blagtas Pandakan in 1963. He sang it at night, wrapped in a white blanket.\n\nThe epic follows Agyu, his family and his people through trials and journeys. Researchers writing about the Agusan Manobo say that Manobo listeners identify with Agyu’s ordeal.\n\nThey take from it the belief that beyond the hardships of life there is a promised place, and that the deities bless those who are kind to others. That is why the story builds resilience as well as courage.","ASW","Be resilient, and be kind to others."),
+T("t3","🌳","The Tale of Kamanduan",3,"Long before the Spaniards came, the Agusan Valley was a vast woodland where several Manobo groups lived, each led by a datu.\n\nThe Southern Agusan Manobo epic The Tale of Kamanduan was told by Datu Perez of La Paz, Agusan del Sur to his family. His grandchild, Bae Sabuyakan, later shared it online as “a tale of our ancestry”.\n\nIn it, the people of the upper Agusan, the Taghimayats, are ruled by Apo Todow, who is at once shaman, war general and chief judge of his village.\n\nThis page only gives the setting. To read the full telling, look up “On love and war with the Manobo Tribe of Agusan” and credit the storyteller’s family.","Told by Datu Perez of La Paz; shared by Bae Sabuyakan (thepacificwars.com)","Stories keep a family’s ancestry alive."),
+T("t4","🌱","Waking Up Old Traditions",3,"This is a true story of revival. In Sitio Panlabuhan in Loreto, Agusan del Sur, a village in the Agusan Marsh had gone through generations in which customs were no longer passed on.\n\nA national group of Indigenous people called Tuklas Katutubo was invited to help the community promote its culture. Instead of the usual tourism that exploits Indigenous people, they focused on teaching culture and its protocols.\n\nOne of their main goals was a “school of living tradition”, where forgotten traditions could be taught again. Marites Babanto, a community coordinator, said the wetlands are the people’s birthplace and “paradise”, so reviving the culture there mattered deeply.\n\nA culture is not only kept in books. It stays alive when people practice it and teach it.","INQ","Culture lives when it is practiced and taught.")];
+/* ============================================================
+   HERITAGE GALLERY (Gallery page)
+   The text of each card is here. The PHOTOS are NOT here:
+   attach photos in SETTINGS at the top ("galleryPhotos").
+   Format: H(id, category, emoji, title, text, photoKey, source)
+   ============================================================ */
+const H=(id,cat,e,title,body,key,src)=>{const g=CONFIG.galleryPhotos[key]||["",""];return {id,type:"heritage",cat,e,title,body,img:g[0]?CONFIG.heritageFolder+g[0]:"",credit:g[1]||"",src:SRC[src]||src}};
+const HERIT=[
+/* ---- Clothing ---- */
+H("h1","Clothing","🧵","Suyam: Agusan Manobo Embroidery","Suyam is the traditional embroidery of the Agusan Manobo. Its patterns depict daily life, struggles and aspirations. Weaving was a communal activity, so it also passed traditions from one generation to the next.","suyam","GMA"),
+H("h2","Clothing","🧥","The Umpak Jacket","In the costume described for the binanog dance, the umpak is a jacket in a two-color combination, red and black or black and white, decorated with detailed multicolored suyam embroidery.","umpak","BIN"),
+H("h3","Clothing","👑","Sakoy: Ceremonial Headdress","A museum photo record describes a black Manobo headdress called sakoy, with golden geometric designs and yellow-and-white bead tassels, used in ceremonial festivities.","sakoy","FHL"),
+H("h4","Clothing","👜","The Beaded Bag","A museum photo record describes a beaded and tasseled trinket bag used by Manobo women.","bag","FHL"),
+/* ---- Ornaments ---- */
+H("h5","Ornaments","📿","Beadwork","Beadworking for ornaments is described as one of the living traditions among the Agusan Manobo. Beads are often sewn along edges and seams in geometric patterns, or in designs that look like people or animals.","beadwork","VF"),
+H("h6","Ornaments","✨","Necklaces, Bands & Hawkbells","The binanog costume notes name several pieces: dumpas (bead necklaces), bukala (bracelets), bagakis (waistband), lampunaya (beadwork headband), bayungkag (necklaces of braided wild boar bristles) and tungkaling (brass hawkbells). Please confirm these names with elders in San Andres, since terms differ between communities.","ornaments","BIN"),
+/* ---- Instruments ---- */
+H("h7","Instruments","🔔","Agong: The Gong","The agong is a large bossed gong. It is described as the most widely distributed brass instrument among the Lumad of Mindanao. In the binanog dance of Agusan del Sur it is played together with a small drum.","agong",SRC.LUM+"; "+SRC.BIN),
+H("h8","Instruments","🥁","Gimbal: The Drum","The gimbal is a drum made with animal hide, and one Philippine heritage library description mentions deerskin. In Manobo gong music the agong was once played together with the drum, but a Manobo performing arts account says the agong has since replaced the drum in places.","gimbal",SRC.LUM+"; "+SRC.PM),
+H("h9","Instruments","🎋","Suling & Paundag: Bamboo Flutes","The suling is a bamboo flute. An Agusan Manobo artist performed the panawagtawag, literally “calling”, on a suling in 2022. The paundag of the Agusan Valley is about a meter long and held upright, with four finger holes and a thumb hole.","suling",SRC.GMA+"; "+SRC.PM),
+H("h10","Instruments","🎸","The Two-Stringed Lute","Among Manobo groups a two-string lute is known by names such as hagalong. A scholar of the kudyapi notes that the Mamanwa of Surigao use boat lutes, a tradition that seems to have come from their Agusan Manobo neighbors.","lute",SRC.LUM+"; "+SRC.ACA),
+/* ---- Homes & Boats ---- */
+H("h11","Homes & Boats","🏠","Floating Houses of the Agusan Marsh","Some Manobo homes in the Agusan Marsh stand on wooden stilts and are tied to bangkal trees so they do not drift with the current. Rafts are built under the houses, and schools and churches there also stand on stilts.","house",SRC.MON+"; "+SRC.CDN),
+H("h12","Homes & Boats","🛶","Baroto: The Dugout Boat","The baroto is a dugout boat used on the waterways of the Agusan Marsh. A researcher quoted by Mongabay says changing weather is altering when and how the Manobo use their barotos.","baroto","MON"),
+/* ---- Tools ---- */
+H("h13","Tools","🏹","Weapons & Tools in Early Records","John Garvan’s 1931 book on the Manobo of eastern Mindanao has chapters on the Manobo home, dress, weapons and implements. It lists the bow and arrow, bolo, lance, dagger and shield, and covers weaving, pottery and mat making. These are historical records, so ask elders what is still made and used today.","tools","GAR")
+];
+/* ============================================================
+   "DID YOU KNOW?" FACTS (Home page)
+   ============================================================ */
+const FACTS=["The word “Manobo” comes from the older name “Manuvu”.","Agusan del Sur has the largest concentration of Manobo people in Caraga.","Ginhawa means “breath” and is central to Agusan Manobo ideas of health.","Women baylans held important spiritual and political roles.","The uwaeging epic is sacred, so it is described but never copied here.","In the Manobo language “Pasakk” means land.","Many Agusan Manobo speak both Manobo and Visayan."];
+/* ============================================================
+   QUIZ QUESTIONS (Play page)
+   Format: [type, question, choices, correct answer number, explanation]. 'mc' = multiple choice, 'tf' = true/false.
+   ============================================================ */
+const QB=[
+["mc","Which river is at the heart of the Agusanon Manobo homeland?",["Agusan River","Pasig River","Cagayan River","Abra River"],0,"The Agusan River and its tributaries are the homeland."],
+["tf","“Manobo” is the Hispanized form of the original name “Manuvu”.",null,1,"That’s right, it comes from Manuvu."],
+["mc","Which of these is NOT a tributary of the Agusan River?",["Adgawan","Libang","Pasig","Wawa"],2,"The Pasig is in Luzon. Adgawan, Libang and Wawa are Agusan tributaries."],
+["mc","Who are traditional healers who were often women in Agusan del Sur?",["Baylan","Datu","Bagani","Masikampo"],0,"Women baylans held spiritual and political roles."],
+["tf","The uwaeging is a sacred oral epic of the Agusan Manobo.",null,1,"It is sacred, so it is not reproduced."],
+["tf","The Spaniards easily made the Manobo settle in pueblo towns.",null,0,"Their attempts were largely futile, and the Manobo resisted."],
+["mc","What did the Spaniards call a Manobo headman?",["Masikampo","Baylan","Kulano","Bagani"],0,"From maestre del campo. Muslim neighbors said kuyano or kulano."],
+["mc","In the Manobo language, “Pasakk” means…",["Land","River","Spirit","Song"],0,"It’s also the name of an NGO in Bunawan."],
+["mc","Which province has the largest concentration of Manobo people?",["Agusan del Sur","Cebu","Bohol","Ilocos Norte"],0,"Most Agusanon Manobo live in Agusan del Sur."],
+["tf","Many Agusan Manobo speak both Manobo and Visayan.",null,1,"Contact with Visayan settlers made bilingualism common."],
+["mc","Agusan Manobo oral literature includes…",["Folktales, songs and chants","Only written novels","Only radio dramas","Only legal contracts"],0,"Oral literature carries values and history."],
+["mc","In the epic, what carries the invitation to Tuwaang?",["The wind","A river","A bird","A drum"],0,"The wind brought news of the Maiden of Monawon’s wedding."],
+["tf","The Agyu epic is told in seven episodes.",null,1,"It has about 1,279 lines in the collected version."],
+["mc","Which organization in Bunawan works to protect Manobo land and culture?",["PASAKK","NASA","UNICEF","FIFA"],0,"PASAKK is an Indigenous organization."],
+["mc","What is the purpose of the Taghap ritual?",["To invoke the spirits’ blessings","To start a market","To plant rice only","To count votes"],0,"Taghap is a ritual for blessings."],
+["mc","Which group helped revive traditions in Sitio Panlabuhan, Loreto?",["Tuklas Katutubo","The Senate","A shipping firm","A bank"],0,"They helped set up a school of living tradition."],
+["mc","Where is the barangay of San Andres?",["Bunawan, Agusan del Sur","Davao City","Baguio","Iloilo"],0,"It’s the study site of SALINLAHI."],
+["tf","Digital storage alone keeps a tradition alive.",null,0,"Traditions also need practice and teaching by the people."],
+["mc","What does “ginhawa” mean?",["Breath","Fire","Mountain","Rain"],0,"It’s central to ideas of health."],
+/* ---- Gallery questions (clothing, instruments, homes) ---- */
+["mc","What is suyam?",["Traditional embroidery","A dugout boat","A bamboo flute","A drum"],0,"Suyam is the traditional embroidery of the Agusan Manobo."],
+["mc","Which instrument is a large bossed gong?",["Agong","Suling","Gimbal","Baroto"],0,"The agong is a large bossed gong."],
+["mc","The gimbal is a…",["Drum made with animal hide","Bamboo flute","Beaded bag","Dugout boat"],0,"The gimbal is a drum made with animal hide."],
+["mc","Which of these is a bamboo flute?",["Suling","Agong","Umpak","Bagakis"],0,"The suling is a bamboo flute."],
+["mc","What is a baroto?",["A dugout boat","A ceremonial headdress","A large gong","A jacket"],0,"The baroto is a dugout boat used on the waterways of the Agusan Marsh."],
+["mc","Floating houses in the Agusan Marsh are tied to which trees?",["Bangkal trees","Coconut trees","Mango trees","Narra trees"],0,"They are tied to bangkal trees so they do not drift with the current."],
+["mc","What is a sakoy?",["A ceremonial headdress","A drum","A boat","A flute"],0,"A museum photo record describes the sakoy as a Manobo ceremonial headdress with bead tassels."],
+["mc","Bagakis is the name of a…",["Waistband","Flute","Drum","Boat"],0,"Costume notes name the bagakis as a waistband. Please confirm with local elders."],
+["tf","The umpak is a jacket decorated with suyam embroidery.",null,1,"In the costume described for the binanog dance, the umpak is such a jacket."],
+["tf","The agong is a small flute.",null,0,"The agong is a large bossed gong."]];
+/* ============================================================
+   BADGES
+   ============================================================ */
+const BADGES=[["🥉","First quiz","quiz"],["🧠","Learned 5 words","w5"],["📚","Read a story","rd"],["💯","Perfect quiz","perf"],["🧩","Match master","mt"],["🗂️","Contributor","ct"]];
+
+/* ============================================================
+   APP
+   The logic of the website, one section per page. The photo setting is in SETTINGS at the top.
+   ============================================================ */
+const K="salinlahi.v2";
+
+/* ============================================================
+   1. SAVED PROGRESS (XP, streak, badges)
+   Saved in the browser's localStorage.
+   ============================================================ */
+let S={added:[],known:[],read:[],xp:0,best:0,badges:[],last:"",streak:0,mute:0};
+try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast("Storage full, try smaller photos")}};
+const norm=x=>x.type=="word"?Object.assign({e:"🔖",m:x.meaning,d:x.example},x):Object.assign({e:x.type=="story"?"📖":"🌿"},x);
+const all=()=>CULT.concat(HERIT,WORDS,STORIES,S.added).map(norm);
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=s=>document.querySelector(s),app=$("#app"),shuf=a=>a.slice().sort(()=>Math.random()-.5);
+const lvl=()=>Math.floor(S.xp/100)+1,RANK=["Newcomer","Explorer","Storykeeper","Word Weaver","Heritage Guardian"];
+let st={cat:"All",q:"",fi:0,ord:null,only:0,z:null,tm:null,m:null};
+let ac;function beep(f,d=.12){if(S.mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.25;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){console.error("Sound error:",e)}}
+/* ============================================================
+   2. HELPERS: toast message, confetti, XP, badges
+   ============================================================ */
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),1800)}
+function burst(n=36){for(let i=0;i<n;i++){const s=document.createElement("span");s.className="cf";s.textContent=["🎉","✨","🌿","⭐","🍃"][i%5];s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),2600)}}
+function xp(n,msg){const l=lvl();S.xp+=n;save();toast("+"+n+" XP "+(msg||""));if(lvl()>l){burst();beep(880,.3);setTimeout(()=>toast("Level up! You are now level "+lvl()+" 🎊"),1900)}}
+function badge(k){if(!S.badges.includes(k)){S.badges.push(k);save();burst(24);setTimeout(()=>toast("Badge unlocked: "+BADGES.find(b=>b[2]==k)[0]),400)}}
+function checkIn(){const t=new Date().toDateString();if(S.last!=t){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last==y?S.streak+1:1;S.last=t;save()}}
+/* ============================================================
+   3. NAVIGATION BAR & DARK-MODE BUTTON
+   ============================================================ */
+function nav(v){const V=[["home","Home"],["explore","Explore"],["gallery","Gallery"],["language","Learn"],["stories","Stories"],["play","Play"],["preserve","Preserve"]];
+$("#nav").innerHTML='<a class="logo" href="#home">SALINLAHI</a>'+V.map(x=>`<a href="#${x[0]}" class="${x[0]==v?"on":""}">${x[1]}</a>`).join("")+`<button id="sn" aria-label="Sound">${S.mute?"🔇":"🔊"}</button><button id="th" aria-label="Theme">◐</button>`;
+$("#sn").onclick=()=>{S.mute=S.mute?0:1;save();$("#sn").textContent=S.mute?"🔇":"🔊";beep(523)};
+$("#th").onclick=()=>{const R=document.documentElement,d=R.dataset.theme?R.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;R.dataset.theme=d?"light":"dark"}}
+
+/* ============================================================
+   4. PAGE: HOME
+   The hero banner (the big photo) is built in the first lines of this function. The photo file is chosen in SETTINGS at the top of this file.
+   ============================================================ */
+function home(){const a=all(),w=a.filter(x=>x.type=="word"),n=w.filter(x=>S.known.includes(x.id)).length,L=lvl(),p=S.xp%100;
+const fact=FACTS[Math.floor(Date.now()/864e5)%FACTS.length];
+const lk=(h,e,t,d)=>`<a class="card" href="#${h}" style="text-decoration:none;color:inherit"><div class="big">${e}</div><h3>${t}</h3><p>${d}</p></a>`;
+return `<div class="hero"><div class="pbg" style="background-image:url('${CONFIG.heroImage}');background-position:${CONFIG.heroFocus}"></div><img class="phi" src="${CONFIG.heroImage}" alt="${esc(CONFIG.heroAlt)}" style="object-position:${CONFIG.heroFocus}" onload="this.parentNode.classList.add('hp')" onerror="this.remove()"><div class="ov"></div><div class="cr">${esc(CONFIG.heroCredit)}</div><div class="sun"></div>
+<svg class="hs" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g class="bd" fill="none" stroke="var(--mut)" stroke-width="2" stroke-linecap="round" opacity=".6"><path d="M180 28q7-8 14 0q7-8 14 0"/><path d="M215 44q6-7 12 0q6-7 12 0"/><path d="M930 22q7-8 14 0q7-8 14 0"/><path d="M968 38q6-7 12 0q6-7 12 0"/></g>
+<path d="M0 92Q150 32 320 82T640 70T960 58T1200 86L1200 160L0 160Z" fill="#2f7d56" opacity=".38"/>
+<path d="M0 122Q200 72 400 117T800 106T1200 112L1200 160L0 160Z" fill="#1f6b45" opacity=".62"/>
+<path d="M-10 140C150 120 250 152 420 136S700 120 860 139S1100 130 1210 124" stroke="#5fb3c4" stroke-width="11" fill="none" stroke-linecap="round" opacity=".85"/>
+<path d="M-10 140C150 120 250 152 420 136S700 120 860 139S1100 130 1210 124" stroke="#d8f1f5" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="14 26" opacity=".7"/>
+<g transform="translate(985 108)"><polygon points="-30,2 0,-24 30,2" fill="#8a5a2b"/><rect x="-19" y="2" width="38" height="16" fill="#a2492b"/><rect x="-5" y="7" width="10" height="11" fill="#2a2118"/><rect x="-17" y="18" width="3" height="14" fill="#5b3a1c"/><rect x="14" y="18" width="3" height="14" fill="#5b3a1c"/><path d="M-19 10h38" stroke="#c8891c" stroke-width="3"/></g>
+<g fill="#15533a"><g transform="translate(70 128)"><rect x="-2" y="-6" width="4" height="22" fill="#3b2a1a"/><ellipse cx="0" cy="-18" rx="20" ry="24"/></g>
+<g transform="translate(125 134)"><rect x="-2" y="-4" width="4" height="18" fill="#3b2a1a"/><ellipse cx="0" cy="-14" rx="15" ry="19"/></g>
+<g transform="translate(1100 130)"><rect x="-2" y="-6" width="4" height="22" fill="#3b2a1a"/><ellipse cx="0" cy="-18" rx="19" ry="24"/></g>
+<g transform="translate(1160 136)"><rect x="-2" y="-4" width="4" height="18" fill="#3b2a1a"/><ellipse cx="0" cy="-14" rx="14" ry="18"/></g>
+<g transform="translate(410 130)"><rect x="-2" y="-4" width="4" height="18" fill="#3b2a1a"/><ellipse cx="0" cy="-14" rx="14" ry="18"/></g></g>
+<path d="M0 152Q300 132 600 150T1200 142L1200 160L0 160Z" fill="#15533a"/>
+</svg><div class="hc"><span class="tag">Agusanon Manobo · San Andres, Bunawan, Agusan del Sur</span><h1>SALINLAHI</h1>
+<p class="mut">Learn the culture, language and stories of the Agusanon Manobo. Play, earn XP and help keep a living heritage alive for the next generation.</p>
+<a class="btn" href="#play">🎮 Play now</a> <a class="btn alt" href="#explore">Explore</a></div></div>
+<div class="card" style="margin:18px 0"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b>Level ${L} · ${RANK[Math.min(4,Math.floor((L-1)/2))]}</b><span>🔥 ${S.streak}-day streak · ⭐ ${S.xp} XP</span></div><div class="bar"><i style="width:${p}%"></i></div><div class="badges">${BADGES.map(b=>`<span class="${S.badges.includes(b[2])?"on":""}" title="${b[1]}">${b[0]}</span>`).join("")}</div></div>
+<div class="note">💡 <b>Did you know?</b> ${fact}</div>
+<div class="stats"><div class="card"><b>${a.filter(x=>x.type=="culture").length}</b>Cultural entries</div><div class="card"><b>${n}/${w.length}</b>Words learned</div><div class="card"><b>${S.read.length}/${a.filter(x=>x.type=="story").length}</b>Stories read</div><div class="card"><b>${S.best}</b>Best quiz score</div></div>
+<div class="grid">${lk("explore","🌿","Explore culture","Land, leadership, beliefs, language, music and revival.")}${lk("gallery","📸","Heritage gallery","Clothing, ornaments, instruments and homes, with photos.")}${lk("language","🃏","Flashcards","Flip, shuffle and master the vocabulary.")}${lk("stories","📖","Read &amp; listen","Epics and true stories, with read-aloud.")}${lk("play","🎯","Quiz &amp; match","Timed quizzes, streaks and a matching game.")}${lk("preserve","🗂️","Preserve","Add words, stories and gallery photos from San Andres.")}</div>
+<div class="note">Entries cite where they come from. Please verify and add local knowledge from San Andres with the community’s approval.</div>`}
+
+/* ============================================================
+   5. PAGE: EXPLORE (culture cards)
+   ============================================================ */
+function ccard(x){return `<div class="card hv"><div class="big">${x.e}</div><span class="tag">${esc(x.cat||x.type)}</span><h3>${esc(x.title)}</h3><p>${esc((x.body||"").slice(0,110))}…</p><button class="btn sm" data-open="${x.id}" style="margin-top:8px">Read more</button></div>`}
+function explore(){const cats=["All",...new Set(all().filter(x=>x.type=="culture").map(x=>x.cat))];
+const l=all().filter(x=>x.type=="culture"&&(st.cat=="All"||x.cat==st.cat)&&(x.title+x.body).toLowerCase().includes(st.q.toLowerCase()));
+return `<h2>Explore culture</h2><p class="mut">Tap a card to read it and earn a little XP the first time.</p>
+<div class="tools"><input id="q" type="search" placeholder="Search…" value="${esc(st.q)}"></div>
+<div class="tools">${cats.map(c=>`<button class="chip ${c==st.cat?"on":""}" data-cat="${c}">${c}</button>`).join("")}</div>
+<div class="grid">${l.map(ccard).join("")||'<p class="mut">Nothing found.</p>'}</div>`}
+
+/* ============================================================
+   5b. PAGE: GALLERY (clothing, ornaments, instruments, homes)
+   Photos come from the HERITAGE GALLERY section of DATA.
+   ============================================================ */
+/* Photo loading: if the photo name has no ending (like "suyam"), try .jpg, .jpeg, .png, .webp one by one */
+const EXT=[".jpg",".jpeg",".png",".webp",".JPG",".PNG"];
+const hasExt=u=>/\.(jpe?g|png|webp|gif|avif)$/i.test(u||"")||/^data:/.test(u||"");
+const imgAttrs=u=>hasExt(u)?`src="${esc(u)}" onerror="phNext(this)"`:`src="${esc(u)}${EXT[0]}" data-base="${esc(u)}" data-i="1" onerror="phNext(this)"`;
+function phNext(img){const b=img.dataset.base,i=+(img.dataset.i||0);if(b&&i<EXT.length){img.dataset.i=i+1;img.src=b+EXT[i];return}phMiss(img)}
+function phMiss(img){const p=img.parentNode;if(!p||p.dataset.e===undefined){img.remove();return}p.classList.add("empty");p.innerHTML='<span class="em">'+p.dataset.e+'</span><small>📷 Photo coming soon</small>'}
+/* Click a photo in the pop-up to see it full screen (click again to close) */
+function zoomPic(img){const z=document.createElement("div");z.className="zoom";z.innerHTML='<img src="'+img.src+'" alt="">';z.onclick=()=>z.remove();document.body.appendChild(z)}
+/* Everything shown in the gallery: the built-in heritage photos, plus anything YOU add in Preserve with a photo */
+const gitems=()=>all().filter(x=>x.type=="heritage"||(x.img&&String(x.id)[0]=="u")).map(x=>x.type=="word"?Object.assign({},x,{title:x.term,body:(x.m||"")+(x.d?". "+x.d:""),cat:"Word"}):Object.assign({},x,{cat:x.cat||x.type}));
+function gcard(x){const mine=String(x.id)[0]=="u";return `<div class="card hv"><div class="ph" data-e="${x.e}">${x.img?`<img ${imgAttrs(x.img)} alt="${esc(x.title)}" loading="lazy">`:`<span class="em">${x.e}</span><small>📷 Photo coming soon</small>`}</div>${x.credit?`<div class="cap">📷 ${esc(x.credit)}</div>`:""}<span class="tag">${esc(x.cat)}</span>${mine?'<span class="tag s">Added by you</span>':""}<h3>${esc(x.title)}</h3><p>${esc((x.body||"").slice(0,100))}…</p><button class="btn sm" data-open="${x.id}" style="margin-top:8px">See more</button>${mine?` <button class="chip" data-del="${x.id}" style="margin-top:8px">Delete</button>`:""}</div>`}
+function gview(){const all_=gitems(),cats=["All",...new Set(all_.map(x=>x.cat))];
+const l=all_.filter(x=>(st.cat=="All"||x.cat==st.cat)&&((x.title||"")+(x.body||"")).toLowerCase().includes(st.q.toLowerCase()));
+return `<div class="tools"><input id="q" type="search" placeholder="Search…" value="${esc(st.q)}"></div>
+<div class="tools">${cats.map(c=>`<button class="chip ${c==st.cat?"on":""}" data-cat="${c}">${c}</button>`).join("")}</div>
+<div class="grid">${l.map(gcard).join("")||'<p class="mut">Nothing found.</p>'}</div>
+<div class="note">Photos should come from the community or from sources that allow their use, and each photo should be credited. Ask permission before photographing or sharing sacred or personal items.</div>`}
+function gallery(){return `<h2>Heritage gallery</h2><p class="mut">Clothing, ornaments, instruments and homes of the Agusan Manobo. Tap a card to read more.</p>`+gview()}
+
+/* ============================================================
+   6. PAGE: LEARN (flashcards & dictionary)
+   ============================================================ */
+/* Flashcards: words AND gallery photos. "short" gives a short name, "firstSent" the first sentence of a text. */
+const short=t=>String(t||"").split(":")[0];
+const firstSent=b=>String(b||"").split(/(?<=[.!?])\s/)[0];
+const fcAll=()=>{const w=all().filter(x=>x.type=="word"),g=all().filter(x=>x.type=="heritage"&&x.img);return st.src=="word"?w:st.src=="gal"?g:w.concat(g)};
+function deck(){const w=fcAll();let d=st.only?w.filter(x=>!S.known.includes(x.id)):w;if(!st.ord||st.ord.some(i=>!d.find(x=>x.id==i)))st.ord=d.map(x=>x.id);return st.ord.map(i=>d.find(x=>x.id==i))}
+function language(){const w=all().filter(x=>x.type=="word"),f=fcAll(),d=deck(),n=f.filter(x=>S.known.includes(x.id)).length,c=d[st.fi%Math.max(d.length,1)],sr=st.src||"all";
+const face=c?(c.type=="heritage"?`<div class="face g"><div><img ${imgAttrs(c.img)} alt=""><br>What is this?<small>tap to flip</small></div></div><div class="face b g"><div><div class="gt">${esc(short(c.title))}</div><small>${esc(firstSent(c.body).slice(0,150))}</small></div></div>`:`<div class="face"><div><span class="big">${c.e}</span><br>${esc(c.term)}<small>tap to flip</small></div></div><div class="face b"><div>${esc(c.m)}${c.d?`<small>${esc(c.d)}</small>`:""}</div></div>`):"";
+const body=c?`<div class="fc" id="fc"><div class="in">${face}</div></div>
+<p class="c"><button class="btn cl sm" id="no">🤔 Still learning</button> <button class="btn sm" id="yes">😎 Got it!</button></p>
+<p class="mut c">Card ${st.fi%d.length+1} of ${d.length}</p>`:`<div class="card c"><div class="big bounce">🎉</div><h3>Every card mastered!</h3><button class="btn" id="rs">Study all again</button></div>`;
+return `<h2>Learn</h2><p class="mut">Mastered ${n} of ${f.length} cards</p><div class="bar"><i style="width:${f.length?n/f.length*100:0}%"></i></div>
+<div class="tools"><button class="chip ${sr=="all"?"on":""}" id="s1">All</button><button class="chip ${sr=="word"?"on":""}" id="s2">🗣️ Words</button><button class="chip ${sr=="gal"?"on":""}" id="s3">📸 Gallery photos</button></div>
+<div class="tools"><button class="chip ${st.only?"":"on"}" id="m1">All cards</button><button class="chip ${st.only?"on":""}" id="m2">Only unlearned</button><button class="chip" id="sh">🔀 Shuffle</button></div>${body}
+<h3 style="margin-top:26px">Dictionary</h3><div class="tools"><input id="q" type="search" placeholder="Search words…" value="${esc(st.q)}"></div>
+<div class="grid">${w.filter(x=>(x.term+x.m).toLowerCase().includes(st.q.toLowerCase())).map(x=>`<div class="card"><h3>${x.e} ${esc(x.term)} ${S.known.includes(x.id)?"✅":""}</h3><p>${esc(x.m)}</p>${x.d?`<p><i>${esc(x.d)}</i></p>`:""}</div>`).join("")}</div>`}
+
+/* ============================================================
+   7. PAGE: STORIES
+   ============================================================ */
+function stories(){const t=all().filter(x=>x.type=="story");
+return `<h2>Stories</h2><p class="mut">Read, or press Listen to have a story read aloud. Finish a story for XP.</p><div class="grid">${t.map(x=>`<div class="card hv"><div class="big">${x.e}</div><span class="tag">${x.mins?x.mins+" min":"Community"}</span>${S.read.includes(x.id)?'<span class="tag s">✓ Read</span>':""}<h3>${esc(x.title)}</h3><p>${esc(x.body.replace(/^Note:[^\n]*\n\n/,"").slice(0,100))}…</p><button class="btn sm" data-open="${x.id}" style="margin-top:8px">Read story</button></div>`).join("")}</div>`}
+
+/* ============================================================
+   8. PAGE: PLAY (quiz & match game)
+   ============================================================ */
+function play(){return `<h2>Play</h2><p class="mut">Earn XP, build streaks and unlock badges.</p><div class="grid">
+<div class="card hv c"><div class="big bounce">🎯</div><h3>Heritage Quiz</h3><p>10 questions, 15 seconds each, with photo questions from the gallery. Speed and streaks give bonus points.</p><button class="btn" id="pq">Start quiz</button><p>Best: ${S.best}</p></div>
+<div class="card hv c"><div class="big bounce">🧩</div><h3>Match-up</h3><p>Tap a word, then its meaning. Clear the board in as few tries as you can.</p><button class="btn go" id="pm">Start match</button></div>
+<div class="card hv c"><div class="big bounce">📸</div><h3>Photo Match</h3><p>Tap a gallery photo, then its name.</p><button class="btn cl" id="pg">Start photo match</button></div></div><div id="game" style="margin-top:20px"></div>`}
+function mkQ(){const w=all().filter(x=>x.type=="word"),qs=QB.map(q=>({q:q[1],t:q[0],o:q[0]=="tf"?["True","False"]:shuf(q[2].map((o,i)=>({o,r:i==q[3]}))).map(x=>x.o),a:q[0]=="tf"?(q[3]?"True":"False"):q[2][q[3]],e:q[4]}));
+w.forEach(x=>{const o=shuf(w.filter(y=>y!=x)).slice(0,3).map(y=>y.m);if(o.length>2)qs.push({q:`What does “${x.term}” mean?`,t:"mc",o:shuf([x.m,...o]),a:x.m,e:x.d||"Check the Learn tab for more."})});
+const g=all().filter(x=>x.type=="heritage"&&x.img),cats=[...new Set(g.map(x=>x.cat))],pq=[];
+g.forEach(x=>{const o=shuf(g.filter(y=>short(y.title)!=short(x.title))).slice(0,3).map(y=>short(y.title));
+if(o.length>2)pq.push({q:"What is shown in this photo?",t:"mc",img:x.img,o:shuf([short(x.title),...o]),a:short(x.title),e:firstSent(x.body)});
+const oc=shuf(cats.filter(c=>c!=x.cat)).slice(0,3);
+if(oc.length>2)pq.push({q:`Which group does “${short(x.title)}” belong to?`,t:"mc",img:x.img,o:shuf([x.cat,...oc]),a:x.cat,e:firstSent(x.body)})});
+const np=Math.min(4,pq.length);
+return {qs:shuf(shuf(qs).slice(0,10-np).concat(shuf(pq).slice(0,np))),i:0,sc:0,sk:0,ok:0}}
+function qShow(){const z=st.z,g=$("#game");if(z.i>=z.qs.length){const pf=z.ok==z.qs.length;if(z.sc>S.best)S.best=z.sc;badge("quiz");if(pf)badge("perf");xp(Math.round(z.sc/20)+10,"quiz");burst();g.innerHTML=`<div class="card c"><div class="big">🏆</div><h2>${z.ok} / ${z.qs.length} correct</h2><p>Score: <b>${z.sc}</b> ${z.sc>=S.best?"(new best!)":""}</p><button class="btn" id="pq2">Play again</button></div>`;$("#pq2").onclick=qStart;return}
+const q=z.qs[z.i];g.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between"><b>Question ${z.i+1}/${z.qs.length}</b><b>⭐ ${z.sc} · 🔥 ${z.sk}</b></div><div class="tm"><i id="tmb"></i></div><p style="font-size:19px;color:var(--ink)">${esc(q.q)}</p>${q.img?`<div class="qph"><img ${imgAttrs(q.img)} alt=""></div>`:""}${q.o.map(o=>`<button class="opt" data-a="${esc(o)}">${esc(o)}</button>`).join("")}<div id="fb"></div></div>`;
+let left=15,t0=Date.now();clearInterval(st.tm);st.tm=setInterval(()=>{left=15-(Date.now()-t0)/1e3;const b=$("#tmb");if(b)b.style.width=Math.max(0,left/15*100)+"%";if(left<=0){clearInterval(st.tm);ans(null,0)}},100);
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>ans(b,left));
+function ans(b,lf){clearInterval(st.tm);const right=b&&b.dataset.a==q.a;document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.a==q.a)x.classList.add("r")});
+if(right){z.ok++;z.sk++;const pts=100+Math.round(lf*4)+Math.min(z.sk-1,5)*20;z.sc+=pts;beep(660);$("#fb").innerHTML=`<p>🎉 Correct! +${pts}${z.sk>2?" · "+z.sk+" in a row!":""}<br><small class="mut">${esc(q.e)}</small></p>`}
+else{z.sk=0;if(b)b.classList.add("w");beep(180,.25);$("#fb").innerHTML=`<p>${b?"😅 Not quite.":"⏰ Time’s up!"}<br><small class="mut">${esc(q.e)}</small></p>`}
+$("#fb").innerHTML+='<button class="btn sm" id="nx">Next →</button>';$("#nx").onclick=()=>{z.i++;qShow()}}}
+function qStart(){st.z=mkQ();qShow()}
+function mStart(mode){st.mm=mode||"word";let cards;
+if(st.mm=="gal"){const g=shuf(all().filter(x=>x.type=="heritage"&&x.img)).slice(0,6);cards=shuf(g.flatMap(x=>[{id:x.id,img:x.img,e:x.e,t:"photo:"+x.id},{id:x.id,t:short(x.title)}]))}
+else{const w=shuf(all().filter(x=>x.type=="word")).slice(0,6);cards=shuf(w.flatMap(x=>[{id:x.id,t:x.e+" "+x.term},{id:x.id,t:x.m}]))}
+st.m={cards,sel:null,done:[],tries:0};mDraw()}
+function mDraw(){const m=st.m,g=$("#game");if(m.done.length==m.cards.length/2){badge("mt");xp(Math.max(15,40-m.tries*2),"match");burst();g.innerHTML=`<div class="card c"><div class="big">🧩</div><h2>Cleared in ${m.tries} tries!</h2><button class="btn go" id="mr">Play again</button></div>`;$("#mr").onclick=()=>mStart(st.mm);return}
+g.innerHTML=`<div class="card"><b>Tries: ${m.tries} · Pairs: ${m.done.length}/${m.cards.length/2}</b><div class="mg" style="margin-top:12px">${m.cards.map((c,i)=>`<button data-i="${i}" class="${m.done.includes(c.id)?"ok":m.sel===i?"sel":""}"${c.img?` data-e="${c.e}"`:""}>${c.img?`<img ${imgAttrs(c.img)} alt="">`:esc(c.t)}</button>`).join("")}</div></div>`;
+g.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,c=m.cards[i];if(m.done.includes(c.id)||m.sel===i)return;
+if(m.sel===null){m.sel=i;beep(500,.06);return mDraw()}
+const p=m.cards[m.sel];m.tries++;if(p.id==c.id&&p.t!=c.t){m.done.push(c.id);beep(700)}else beep(200,.2);m.sel=null;mDraw()})}
+
+/* ============================================================
+   9. PAGE: PRESERVE (add your own entries)
+   ============================================================ */
+function preserve(){const mine=S.added,g=st.pv=="gal";
+const head=`<h2>Preserve heritage</h2><p class="mut">Add words, cultural entries, stories and gallery photos with the knowledge holder’s name. Entries stay in this browser. Use the backup text to keep them safe.</p>
+<div class="tools"><button class="chip ${g?"":"on"}" id="pv1">➕ Add entry</button><button class="chip ${g?"on":""}" id="pv2">🖼️ Gallery</button></div>`;
+if(g)return head+gview();
+return head+`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="card"><form id="f">
+<label>Type</label><select id="t"><option value="word">Word</option><option value="culture">Cultural entry</option><option value="story">Story</option><option value="heritage">Gallery photo (clothing, instruments…)</option></select><div id="ff"></div>
+<label>Source / knowledge holder (also shown as the photo credit)</label><input id="h" placeholder="Who shared this?"><label>Photo (optional, required for Gallery photo)</label><input id="im" type="file" accept="image/*">
+<p><button class="btn" style="margin-top:14px" type="button" id="add">Save entry (+20 XP)</button></p></form></div>
+<div class="card"><h3>Your entries (${mine.length})</h3>${mine.map(x=>`<p>${esc(x.title||x.term)} <span class="tag">${x.type}</span> <button class="chip" data-del="${x.id}">Delete</button></p>`).join("")||"<p>None yet.</p>"}
+<h3 style="margin-top:18px">Backup</h3><textarea id="bk" rows="4">${esc(JSON.stringify(S.added))}</textarea><p><button class="btn sm" id="imp">Import</button></p></div></div>`}
+function fields(){const t=$("#t").value;$("#ff").innerHTML=t=="word"?`<label>Word</label><input id="a"><label>Meaning</label><input id="b"><label>Example / note</label><input id="c">`:t=="culture"?`<label>Title</label><input id="a"><label>Category</label><select id="cat"><option>Land &amp; River</option><option>Leadership</option><option>Beliefs</option><option>History</option><option>Language</option><option>Music &amp; Arts</option><option>Revival</option></select><label>Description</label><textarea id="b" rows="4"></textarea>`:t=="heritage"?`<label>Title</label><input id="a" placeholder="e.g. Beaded headband"><label>Category</label><select id="cat"><option>Clothing</option><option>Ornaments</option><option>Instruments</option><option>Homes &amp; Boats</option><option>Tools</option><option>Other</option></select><label>Description</label><textarea id="b" rows="4"></textarea>`:`<label>Title</label><input id="a"><label>Story</label><textarea id="b" rows="7"></textarea>`}
+
+/* ============================================================
+   10. READ-ALOUD (Listen button)
+   Uses the browser's built-in voices.
+   ============================================================ */
+let _utts=[],_speaking=false;
+function getVoicesReady(){return new Promise(res=>{const ss=window.speechSynthesis;let v=ss.getVoices();if(v.length)return res(v);let done=false;const fin=()=>{if(done)return;done=true;res(ss.getVoices())};ss.onvoiceschanged=fin;setTimeout(fin,2000)})}
+function stopListen(btn){try{speechSynthesis.cancel()}catch(e){}_speaking=false;_utts=[];if(btn)btn.textContent="🔊 Listen"}
+async function listenStory(x,btn){
+if(!("speechSynthesis" in window)){toast("Read-aloud isn’t supported in this browser. Try Chrome or Edge.");return}
+if(_speaking){stopListen(btn);return}
+const ss=window.speechSynthesis;ss.cancel();
+toast("Loading voice…");
+const voices=await getVoicesReady();
+if(!voices.length){toast("No voices installed. Open this page in Chrome or Edge.");return}
+const voice=voices.find(v=>/^en[-_]US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang))||voices[0];
+const text=(x.title+". "+x.body.replace(/^Note:[^\n]*\n\n/,"").replace(/\n+/g," ")).replace(/\s+/g," ");
+const parts=text.match(/[^.!?]+[.!?]*\s*/g)||[text];
+const chunks=[];let cur="";
+parts.forEach(p=>{if((cur+p).length>180){if(cur)chunks.push(cur);cur=p}else cur+=p});if(cur)chunks.push(cur);
+_speaking=true;if(btn)btn.textContent="⏹ Stop";
+_utts=chunks.map((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.voice=voice;u.lang=voice.lang;u.rate=.95;u.volume=1;u.pitch=1;
+u.onstart=()=>{if(i==0)toast("🔊 Reading…")};
+u.onend=()=>{if(i==chunks.length-1){_speaking=false;if(btn)btn.textContent="🔊 Listen"}};
+u.onerror=e=>{if(e.error!="canceled"&&e.error!="interrupted"){toast("Voice error: "+e.error);_speaking=false;if(btn)btn.textContent="🔊 Listen"}};
+return u});
+ss.resume();
+_utts.forEach(u=>ss.speak(u));
+}
+
+/* ============================================================
+   11. POP-UP WINDOW (read a card or story)
+   ============================================================ */
+function modal(x){const m=document.createElement("div");m.className="modal";const s=x.type=="story";
+m.innerHTML=`<div class="card">${x.img?`<div class="mph"><img ${imgAttrs(x.img)} alt="${esc(x.title)}" onclick="zoomPic(this)"><small>🔍 Tap the photo to enlarge</small></div>`:""}<div class="big">${x.e}</div><span class="tag">${esc(x.cat||x.type)}</span><h2>${esc(x.title)}</h2><div style="color:var(--ink);white-space:pre-wrap">${esc(x.body)}</div>${x.lesson?`<div class="note">🌟 Takeaway: ${esc(x.lesson)}</div>`:""}${x.credit?`<p class="mut" style="font-size:13px">📷 ${esc(x.credit)}</p>`:""}${x.src||x.holder?`<p class="mut" style="font-size:13px">Source: ${esc(x.holder||x.src)}</p>`:""}<p><button class="btn" id="cl">${s?"I finished this story":"Got it"}</button> ${s?'<button class="btn alt" id="ls">🔊 Listen</button>':""}</p></div>`;
+const close=()=>{try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}m.remove()};
+m.onclick=e=>{if(e.target==m)close()};document.body.appendChild(m);
+$("#cl").onclick=()=>{close();if(s&&!S.read.includes(x.id)){S.read.push(x.id);xp(30,"story");badge("rd")}else if(!s&&(x.type=="culture"||x.type=="heritage")){S.seen=S.seen||[];if(!S.seen.includes(x.id)){S.seen.push(x.id);xp(5)}}render()};
+if(s)$("#ls").onclick=()=>listenStory(x,$("#ls"))}
+
+/* ============================================================
+   12. PAGE SWITCHING & START
+   ============================================================ */
+function render(){clearInterval(st.tm);const v=location.hash.slice(1)||"home",F={home,explore,gallery,language,stories,play,preserve},f=F[v]||home;nav(f.name);app.innerHTML=f();bind(f.name)}
+function bind(v){
+app.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>modal(gitems().find(x=>x.id==b.dataset.open)||all().find(x=>x.id==b.dataset.open)));
+app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{S.added=S.added.filter(x=>x.id!=b.dataset.del);save();render()});
+app.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{st.cat=b.dataset.cat;render()});
+const q=$("#q");if(q)q.oninput=()=>{st.q=q.value;const p=q.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(p,p)};
+if(v=="language"){const d=deck(),c=d[st.fi%Math.max(d.length,1)];
+$("#s1").onclick=()=>{st.src="all";st.ord=null;st.fi=0;render()};$("#s2").onclick=()=>{st.src="word";st.ord=null;st.fi=0;render()};$("#s3").onclick=()=>{st.src="gal";st.ord=null;st.fi=0;render()};
+$("#m1").onclick=()=>{st.only=0;st.ord=null;st.fi=0;render()};$("#m2").onclick=()=>{st.only=1;st.ord=null;st.fi=0;render()};$("#sh").onclick=()=>{st.ord=shuf(st.ord||[]);st.fi=0;render()};
+if(c){$("#fc").onclick=()=>{$("#fc").classList.toggle("f");beep(440,.05)};
+$("#yes").onclick=()=>{if(!S.known.includes(c.id)){S.known.push(c.id);save();if(S.known.length>=5)badge("w5");xp(10,"")}beep(660);burst(12);st.fi++;render()};
+$("#no").onclick=()=>{S.known=S.known.filter(k=>k!=c.id);save();beep(220,.15);st.fi++;render()}}else $("#rs").onclick=()=>{st.only=0;st.ord=null;render()}}
+if(v=="play"){$("#pq").onclick=()=>qStart();$("#pm").onclick=()=>mStart();$("#pg").onclick=()=>mStart("gal")}
+if(v=="preserve"){$("#pv1").onclick=()=>{st.pv="add";render()};$("#pv2").onclick=()=>{st.pv="gal";render()};
+if(st.pv!="gal"){fields();$("#t").onchange=fields;
+$("#imp").onclick=()=>{try{const a=JSON.parse($("#bk").value);if(Array.isArray(a)){S.added=a;save();render()}}catch(e){alert("That backup text isn’t valid.")}};
+$("#add").onclick=async()=>{const t=$("#t").value,a=$("#a").value.trim(),b=$("#b").value.trim();if(!a||!b)return alert("Please fill in the required fields.");
+const e={id:"u"+Date.now(),type:t,holder:$("#h").value.trim()};
+if(t=="heritage"&&!$("#im").files[0])return alert("Please choose a photo for the gallery.");
+if(t=="word"){e.term=a;e.m=b;e.d=$("#c").value.trim()}else{e.title=a;e.body=b;e.cat=t=="culture"||t=="heritage"?$("#cat").value:"Story";if(t=="heritage")e.credit=e.holder;e.e=t=="heritage"?"📷":undefined;if(!e.e)delete e.e}
+const fl=$("#im").files[0];if(fl)e.img=await shrink(fl);S.added.push(e);save();xp(20,"for preserving");badge("ct");location.hash=t=="story"?"#stories":t=="word"?"#language":t=="heritage"?"#gallery":"#explore";render()}}}}
+function shrink(file){return new Promise(r=>{const i=new Image();i.onload=()=>{const s=Math.min(1,600/i.width),c=document.createElement("canvas");c.width=i.width*s;c.height=i.height*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.7))};i.onerror=()=>r("");i.src=URL.createObjectURL(file)})}
+addEventListener("hashchange",()=>{st.q="";st.cat="All";render()});checkIn();render();
+</script>
+</body>
+</html>
