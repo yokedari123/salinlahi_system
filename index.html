@@ -16,6 +16,7 @@
     "HERITAGE GALLERY" clothing, ornaments, instruments, homes (photos)
     "APP"           the logic, one section per page
     "LINK PREVIEW"  the picture and title shown when the link is shared
+    "STORY NARRATION" the voice-over audio files for the Listen button
   ################################################################
 -->
 <html lang="en">
@@ -110,7 +111,27 @@ const CONFIG = {
   // 6) Folder that holds the gallery photos.
   //    "" means the SAME folder as index.html. (Change only if you
   //    want a separate folder, e.g. "images/" or "gallery/".)
-  heritageFolder: ""
+  heritageFolder: "",
+
+  // 7) STORY NARRATION (the "Listen" button)  <-- VOICE-OVER FILES
+  //    The Listen button plays these recorded audio files. They work in EVERY
+  //    browser, including the ones inside Messenger, Facebook and Instagram.
+  //    (If a file is missing, the page tries the browser's built-in voice instead.)
+  //
+  //    TO USE YOUR OWN RECORDING (a real Manobo or Filipino narrator is best):
+  //    a) Record the story and save it as an .mp3 file.
+  //    b) Upload it next to index.html (same folder, same as the photos).
+  //    c) Type its file name below, then save and refresh.
+  //    Each line is:  story id: "audio file name",
+  storyAudio: {
+    t1: "tuwaang.mp3",       // Tuwaang and the Wind's Invitation
+    t2: "agyu.mp3",          // Agyu, the Hero Who Endured
+    t3: "kamanduan.mp3",     // The Tale of Kamanduan
+    t4: "revival.mp3"        // Waking Up Old Traditions
+  },
+
+  // 8) Folder that holds the audio files. "" = the same folder as index.html.
+  audioFolder: ""
 };
 </script>
 
@@ -438,6 +459,7 @@ return `<div class="hero"><div class="pbg" style="background-image:url('${CONFIG
 <p class="mut">Learn the culture, language and stories of the Agusanon Manobo. Play, earn XP and help keep a living heritage alive for the next generation.</p>
 <a class="btn" href="#play">🎮 Play now</a> <a class="btn alt" href="#explore">Explore</a></div></div>
 <div class="card" style="margin:18px 0"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b>Level ${L} · ${RANK[Math.min(4,Math.floor((L-1)/2))]}</b><span>🔥 ${S.streak}-day streak · ⭐ ${S.xp} XP</span></div><div class="bar"><i style="width:${p}%"></i></div><div class="badges">${BADGES.map(b=>`<span class="${S.badges.includes(b[2])?"on":""}" title="${b[1]}">${b[0]}</span>`).join("")}</div></div>
+${/FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|MicroMessenger|TikTok/i.test(navigator.userAgent)?'<div class="note">📱 <b>Tip:</b> You are viewing this inside an app. If something does not work, tap the ⋮ or ••• menu and choose “Open in browser” (Chrome or Safari).</div>':""}
 <div class="note">💡 <b>Did you know?</b> ${fact}</div>
 <div class="stats"><div class="card"><b>${a.filter(x=>x.type=="culture").length}</b>Cultural entries</div><div class="card"><b>${n}/${w.length}</b>Words learned</div><div class="card"><b>${S.read.length}/${a.filter(x=>x.type=="story").length}</b>Stories read</div><div class="card"><b>${S.best}</b>Best quiz score</div></div>
 <div class="grid">${lk("explore","🌿","Explore culture","Land, leadership, beliefs, language, music and revival.")}${lk("gallery","📸","Heritage gallery","Clothing, ornaments, instruments and homes, with photos.")}${lk("language","🃏","Flashcards","Flip, shuffle and master the vocabulary.")}${lk("stories","📖","Read &amp; listen","Epics and true stories, with read-aloud.")}${lk("play","🎯","Quiz &amp; match","Timed quizzes, streaks and a matching game.")}${lk("preserve","🗂️","Preserve","Add words, stories and gallery photos from San Andres.")}</div>
@@ -556,16 +578,26 @@ function fields(){const t=$("#t").value;$("#ff").innerHTML=t=="word"?`<label>Wor
    10. READ-ALOUD (Listen button)
    Uses the browser's built-in voices.
    ============================================================ */
-let _utts=[],_speaking=false;
+let _utts=[],_speaking=false,_aud=null;
 function getVoicesReady(){return new Promise(res=>{const ss=window.speechSynthesis;let v=ss.getVoices();if(v.length)return res(v);let done=false;const fin=()=>{if(done)return;done=true;res(ss.getVoices())};ss.onvoiceschanged=fin;setTimeout(fin,2000)})}
-function stopListen(btn){try{speechSynthesis.cancel()}catch(e){}_speaking=false;_utts=[];if(btn)btn.textContent="🔊 Listen"}
+function stopListen(btn){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}try{if(_aud){_aud.onended=_aud.onerror=null;_aud.pause();_aud=null}}catch(e){}_speaking=false;_utts=[];if(btn)btn.textContent="🔊 Listen"}
+/* Listen button: 1) play the recorded audio file, 2) if that fails, use the browser's own voice */
 async function listenStory(x,btn){
-if(!("speechSynthesis" in window)){toast("Read-aloud isn’t supported in this browser. Try Chrome or Edge.");return}
 if(_speaking){stopListen(btn);return}
+const f=CONFIG.storyAudio&&CONFIG.storyAudio[x.id];
+if(f){try{
+const a=new Audio(CONFIG.audioFolder+f);_aud=a;
+a.onended=()=>{_speaking=false;_aud=null;if(btn)btn.textContent="🔊 Listen"};
+a.onerror=()=>{if(_aud===a){_aud=null;_speaking=false;if(btn)btn.textContent="🔊 Listen";speakTTS(x,btn)}};
+await a.play();_speaking=true;if(btn)btn.textContent="⏹ Stop";toast("🔊 Playing narration…");return
+}catch(e){stopListen(btn)}}
+speakTTS(x,btn)}
+async function speakTTS(x,btn){
+if(!("speechSynthesis" in window)){toast("Voice isn’t available in this app. Tap ⋮ or ••• and choose “Open in browser”.");return}
 const ss=window.speechSynthesis;ss.cancel();
 toast("Loading voice…");
 const voices=await getVoicesReady();
-if(!voices.length){toast("No voices installed. Open this page in Chrome or Edge.");return}
+if(!voices.length){toast("No voice available here. Tap ⋮ or ••• and choose “Open in browser”.");return}
 const voice=voices.find(v=>/^en[-_]US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang))||voices[0];
 const text=(x.title+". "+x.body.replace(/^Note:[^\n]*\n\n/,"").replace(/\n+/g," ")).replace(/\s+/g," ");
 const parts=text.match(/[^.!?]+[.!?]*\s*/g)||[text];
@@ -586,7 +618,7 @@ _utts.forEach(u=>ss.speak(u));
    ============================================================ */
 function modal(x){const m=document.createElement("div");m.className="modal";const s=x.type=="story";
 m.innerHTML=`<div class="card">${x.img?`<div class="mph"><img ${imgAttrs(x.img)} alt="${esc(x.title)}" onclick="zoomPic(this)"><small>🔍 Tap the photo to enlarge</small></div>`:""}<div class="big">${x.e}</div><span class="tag">${esc(x.cat||x.type)}</span><h2>${esc(x.title)}</h2><div style="color:var(--ink);white-space:pre-wrap">${esc(x.body)}</div>${x.lesson?`<div class="note">🌟 Takeaway: ${esc(x.lesson)}</div>`:""}${x.credit?`<p class="mut" style="font-size:13px">📷 ${esc(x.credit)}</p>`:""}${x.src||x.holder?`<p class="mut" style="font-size:13px">Source: ${esc(x.holder||x.src)}</p>`:""}<p><button class="btn" id="cl">${s?"I finished this story":"Got it"}</button> ${s?'<button class="btn alt" id="ls">🔊 Listen</button>':""}</p></div>`;
-const close=()=>{try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}m.remove()};
+const close=()=>{stopListen();m.remove()};
 m.onclick=e=>{if(e.target==m)close()};document.body.appendChild(m);
 $("#cl").onclick=()=>{close();if(s&&!S.read.includes(x.id)){S.read.push(x.id);xp(30,"story");badge("rd")}else if(!s&&(x.type=="culture"||x.type=="heritage")){S.seen=S.seen||[];if(!S.seen.includes(x.id)){S.seen.push(x.id);xp(5)}}render()};
 if(s)$("#ls").onclick=()=>listenStory(x,$("#ls"))}
