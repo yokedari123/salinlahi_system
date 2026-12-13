@@ -293,10 +293,21 @@ background:radial-gradient(circle at 50% 34%,var(--hg),transparent 58%),repeatin
 .card:hover .big,.ph:hover .em{animation:jump .6s cubic-bezier(.3,1.5,.5,1) 0s 1}
 /* ===== MENU BAR: a green pill glides to the page you open; every button hops when the cursor hits it ===== */
 nav{position:relative}
-@media (max-width:820px){nav{overflow-x:auto}}
+/* PHONE: the menu wraps onto rows so every button is visible (nothing is cut off or needs scrolling) */
+@media (max-width:820px){
+header{position:static}
+nav{flex-wrap:wrap;justify-content:center;overflow:visible;gap:6px;padding:10px 8px}
+.logo{flex:0 0 100%;text-align:center;margin:0 0 2px;font-size:20px}
+nav a:not(.logo),nav button{padding:9px 13px;font-size:15px}
+}
+@media (max-width:420px){nav a:not(.logo){padding:8px 10px;font-size:14px}nav{gap:5px}}
+html,body{overflow-x:hidden}
+main{padding-left:12px;padding-right:12px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
+img,svg,video{max-width:100%}
 nav a,nav button{position:relative;z-index:1;overflow:hidden}
 nav.haspill a.on{background:transparent}
-.pill{position:absolute;z-index:0;border-radius:8px;background:var(--gr);box-shadow:0 4px 12px #0005;pointer-events:none;transition:left .5s cubic-bezier(.34,1.56,.64,1),width .5s cubic-bezier(.34,1.56,.64,1)}
+.pill{position:absolute;z-index:0;border-radius:8px;background:var(--gr);box-shadow:0 4px 12px #0005;pointer-events:none;transition:left .5s cubic-bezier(.34,1.56,.64,1),width .5s cubic-bezier(.34,1.56,.64,1),top .4s ease,height .4s ease}
 @keyframes navHop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-9px) scale(1.2) rotate(-4deg)}65%{transform:translateY(1px) scale(1.04) rotate(3deg)}100%{transform:translateY(-3px) scale(1.1)}}
 nav a:hover:not(.logo),nav button:hover{animation:navHop .45s ease;transform:translateY(-3px) scale(1.1);background:var(--ch);box-shadow:0 6px 12px #0004}
 nav a.on:hover{background:transparent;box-shadow:none}
@@ -481,9 +492,9 @@ function pill(){const N=$("#nav"),on=N.querySelector("a.on");if(!on)return;
 const p=document.createElement("span");p.className="pill";N.appendChild(p);N.classList.add("haspill");
 const to={x:on.offsetLeft,w:on.offsetWidth,y:on.offsetTop,h:on.offsetHeight},f=pillPos||to;
 p.style.cssText=`left:${f.x}px;width:${f.w}px;top:${to.y}px;height:${to.h}px`;void p.offsetWidth;
-requestAnimationFrame(()=>{p.style.left=to.x+"px";p.style.width=to.w+"px"});pillPos=to}
+requestAnimationFrame(()=>{p.style.left=to.x+"px";p.style.width=to.w+"px";p.style.top=to.y+"px";p.style.height=to.h+"px"});pillPos=to}
 document.documentElement.classList.toggle("calm",!!S.calm);
-addEventListener("resize",()=>{const on=$("#nav a.on"),p=$(".pill");if(on&&p){p.style.transition="none";p.style.left=on.offsetLeft+"px";p.style.width=on.offsetWidth+"px";void p.offsetWidth;p.style.transition=""}});
+addEventListener("resize",()=>{const on=$("#nav a.on"),p=$(".pill");if(on&&p){p.style.transition="none";p.style.left=on.offsetLeft+"px";p.style.width=on.offsetWidth+"px";p.style.top=on.offsetTop+"px";p.style.height=on.offsetHeight+"px";void p.offsetWidth;p.style.transition=""}});
 function nav(v){const V=[["home","Home"],["explore","Explore"],["gallery","Gallery"],["language","Learn"],["stories","Stories"],["play","Play"],["preserve","Preserve"]];
 $("#nav").innerHTML='<a class="logo" href="#home">SALINLAHI</a>'+V.map(x=>`<a href="#${x[0]}" class="${x[0]==v?"on":""}">${x[1]}</a>`).join("")+`<button id="sn" aria-label="Sound">${S.mute?"🔇":"🔊"}</button><button id="th" aria-label="Theme">◐</button><button id="mo" aria-label="Fun motion on or off" title="Fun motion on or off">${S.calm?"😴":"🎉"}</button>`;
 $("#sn").onclick=()=>{S.mute=S.mute?0:1;save();$("#sn").textContent=S.mute?"🔇":"🔊";beep(523)};
@@ -693,7 +704,7 @@ const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,x=document.crea
 x.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(x);setTimeout(()=>x.remove(),650)});
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
 const h=a.getAttribute("href"),cur=location.hash||"#home";if(h==cur)return;
-e.preventDefault();beep(620,.05);{const t=document.querySelector('#nav a[href="'+h+'"]'),pl=$(".pill");if(t&&pl){pl.style.left=t.offsetLeft+"px";pl.style.width=t.offsetWidth+"px";pillPos={x:t.offsetLeft,w:t.offsetWidth,y:t.offsetTop,h:t.offsetHeight}}}app.classList.add("leave");clearTimeout(document._go);document._go=setTimeout(()=>{location.hash=h},190)});
+e.preventDefault();beep(620,.05);{const t=document.querySelector('#nav a[href="'+h+'"]'),pl=$(".pill");if(t&&pl){pl.style.left=t.offsetLeft+"px";pl.style.width=t.offsetWidth+"px";pl.style.top=t.offsetTop+"px";pl.style.height=t.offsetHeight+"px";pillPos={x:t.offsetLeft,w:t.offsetWidth,y:t.offsetTop,h:t.offsetHeight}}}app.classList.add("leave");clearTimeout(document._go);document._go=setTimeout(()=>{location.hash=h},190)});
 
 /* ============================================================
    12. PAGE SWITCHING & START
